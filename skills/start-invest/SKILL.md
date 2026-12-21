@@ -5,7 +5,7 @@ description: "Refresh prices in the Investment tracker sheet and show in chat wh
 
 # /start-invest: update prices, show what could be sold or bought
 
-Sheet: "Investment tracker", spreadsheet ID YOUR_SPREADSHEET_ID. Use the Google Sheets connector and WebFetch. Work in this sheet only and never create a copy. Claude is not a financial or tax adviser: the user decides, tax points go to Vero.
+Sheet: "Investment tracker", spreadsheet ID YOUR_SPREADSHEET_ID (a placeholder: if it still says YOUR_SPREADSHEET_ID, ask the user once for the link to their Investment tracker, take the code between /d/ and /edit, and use that sheet for the whole chat; never use another sheet). This is a beta version that may contain bugs or errors: check numbers before the user acts on them. Use the Google Sheets connector and WebFetch. Work in this sheet only and never create a copy. Claude is not a financial or tax adviser: the user decides, tax points go to Vero.
 
 This skill asks the user nothing. Do not ask how much they want to invest, and do not ask whether they want to sell: the user wants to see the candidates first. Do not write to the Investment plan inputs (B4 to B8). Splitting money across genres is the job of /give-money, recording trades is the job of /add-trade, and offsetting a gain with a loss sale is the job of /offset-loss.
 

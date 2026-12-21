@@ -5,7 +5,7 @@ description: "Ask how much money to invest, then show in chat a table of which g
 
 # /give-money: where should this money go?
 
-Sheet: "Investment tracker", spreadsheet ID YOUR_SPREADSHEET_ID. Use the Google Sheets connector. Claude is not a financial adviser: the user decides.
+Sheet: "Investment tracker", spreadsheet ID YOUR_SPREADSHEET_ID (a placeholder: if it still says YOUR_SPREADSHEET_ID, ask the user once for the link to their Investment tracker, take the code between /d/ and /edit, and use that sheet for the whole chat; never use another sheet). This is a beta version that may contain bugs or errors: check numbers before the user acts on them. Use the Google Sheets connector. Claude is not a financial adviser: the user decides.
 
 1. If the user has not already said an amount, ask one short question and wait: "How much do you want to invest (EUR)?" Do nothing else before the answer.
 2. Read the "Plan for Claude" tab (the Start here rows) so you know the rules. Then read Prices column C and Dashboard A1:G20.

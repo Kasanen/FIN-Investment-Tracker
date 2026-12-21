@@ -5,7 +5,7 @@ description: "Beginner guide for the Investment tracker: walks through setup tas
 
 # /get-started: set up the Investment tracker step by step
 
-Sheet: "Investment tracker", spreadsheet ID YOUR_SPREADSHEET_ID. Use the Google Sheets connector. Claude is not a financial or tax adviser: the user decides every choice, and tax points go to Vero. Talk plainly, assume the user is a beginner, and never use jargon without a short explanation.
+Sheet: "Investment tracker", spreadsheet ID YOUR_SPREADSHEET_ID (a placeholder: if it still says YOUR_SPREADSHEET_ID, ask the user once for the link to their Investment tracker, take the code between /d/ and /edit, and use that sheet for the whole chat; never use another sheet). This is a beta version that may contain bugs or errors: check numbers before the user acts on them. Use the Google Sheets connector. Claude is not a financial or tax adviser: the user decides every choice, and tax points go to Vero. Talk plainly, assume the user is a beginner, and never use jargon without a short explanation.
 
 How it works: this skill checks what is already set up, tells the user which task is next, helps with that one task, checks the result in the sheet, and then moves on. One task at a time. The user can stop at any point and run /get-started again: it picks up from the first task that is not done.
 
