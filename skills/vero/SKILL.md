@@ -5,19 +5,19 @@ description: "Show Finnish tax basics for investments and check this year's 1,00
 
 # /vero: Finnish tax basics and the 1,000 EUR yearly sales limit
 
-Sheet: "Investment tracker", spreadsheet ID YOUR_SPREADSHEET_ID. Use the Google Sheets connector. Read only: write nothing, record no trades and ask the user nothing. Claude is not a tax adviser: the user decides, and every tax point is checked with Vero (vero.fi).
+Sheet: "Investment tracker", spreadsheet ID YOUR_SPREADSHEET_ID (a placeholder: if it still says YOUR_SPREADSHEET_ID, ask the user once for the link to their Investment tracker, take the code between /d/ and /edit, and use that sheet for the whole chat; never use another sheet). This is a beta version that may contain bugs or errors: check numbers before the user acts on them. Use the Google Sheets connector. Read only: write nothing, record no trades and ask the user nothing. Claude is not a tax adviser: the user decides, and every tax point is checked with Vero (vero.fi).
 
-Never answer from memory or from numbers earlier in the chat: always read the sheet now. The rules below were checked against Vero's pages on 20 Dec 2026. If the date is in a later year, say that the rates and limits may have changed and send the user to the Vero links.
+Never answer from memory or from numbers earlier in the chat: always read the sheet now. The rules below were checked against Vero's pages on 21 Dec 2026. If the date is in a later year, say that the rates and limits may have changed and send the user to the Vero links.
 
 ## Step 1: read the sheet
 1. Read the "Plan for Claude" tab: the tax notes and the User decisions rows (for example how often the owner sells, whether to stay at or under 1,000 EUR of sales, and whether to ever sell at a loss).
-2. Read Realised A1:P60 (date sold column A, proceeds after fees column E, gain or loss column J), Holdings A1:N40 (F price, G market value, H gain/loss EUR, I gain/loss %, N genre), Holdings by broker A1:L40 (sell fee, column J) and Dashboard A11:G19 (genre share against target).
+2. Read Realised A1:S60 (date sold column A, proceeds after fees column E, gain or loss column J, and the per-year columns M to S: Q sale price before fees, R purchase price of sold shares, S room left under 1,000 EUR), Holdings A1:N40 (F price, G market value, H gain/loss EUR, I gain/loss %, N genre), Holdings by broker A1:L40 (sell fee, column J) and Dashboard A11:G19 (genre share against target).
 
 ## Step 2: this year's 1,000 EUR check
 Use sales dated in the current calendar year (take the year from today's date).
 - Sale proceeds = sum of column E. Purchase price of what was sold = proceeds minus the sum of the gain or loss column. Gains = sum of positive results. Losses = sum of negative results. Net = gains plus losses.
-- Gains test: tax-free if the total sale price of everything sold in the year is at most 1,000 EUR. Show room left = 1,000 minus proceeds. Proceeds in Realised are after fees and Vero's guide does not say whether fees count, so say the real room may be about 15 to 20 EUR smaller and suggest keeping a margin.
-- Loss test (Vero guide 3.2): a loss is not deductible when both the total purchase price and the total sale price of everything sold in the year are at most 1,000 EUR. Show both totals. Another short Vero page on deductions mentions only the purchase price; the detailed guide is the one to follow, but say so and let the user confirm with Vero.
+- Gains test: tax-free if the total sale price of everything sold in the year is at most 1,000 EUR. Use the sale price BEFORE fees (Realised column Q for the year): Vero tests the sale prices, and selling fees are deducted only when the gain is worked out. Show room left = 1,000 minus that figure (column S) and suggest keeping a small margin. Proceeds after fees (column E) are not the figure to test.
+- Loss test (Vero guide 3.2): a loss is not deductible when both the total purchase price and the total sale price of everything sold in the year are at most 1,000 EUR. Show both totals. Vero's tax return instructions say the same: both totals must be at most 1,000 EUR.
 - Verdict in one line: under the limit (gains tax-free), or over it (net gain taxed, losses deductible).
 
 Show a small table:
@@ -33,7 +33,7 @@ Respect the owner's decisions in the Plan tab. Default: only holdings in profit 
 
 ## Step 4: basics (short, one line each)
 - Gains from selling are capital income: 30 % up to 30,000 EUR of capital income a year and 34 % above that (Vero, capital income).
-- Small sales: gains are tax-free if everything sold in the year adds up to 1,000 EUR or less in sale prices (Vero guide, section 3.2). Over the limit the net gain is taxed. The guide does not say outright whether the whole gain or only the part above the limit is taxed, so the user should confirm.
+- Small sales: gains are tax-free if everything sold in the year adds up to 1,000 EUR or less in sale prices (Vero guide, section 3.2). Over the limit, the owner's understanding is that the whole net gain of the year is taxed, not only the part above the limit, so the limit works like a cliff. Say this clearly, and remind the user to confirm it with Vero.
 - Losses are deducted from capital income in the tax year and the next 5 years (sheet note), subject to the small-sale rule above.
 - Deemed acquisition cost: 20 % of the sale price (owned under 10 years) or 40 % (10 years or more) can be used instead of the real purchase price when it is better. Realised does not apply it yet.
 - Realised matches sales to purchases first-in first-out.

@@ -5,7 +5,7 @@ description: "Compare the Export tab in the Investment tracker with Transactions
 
 # /import-trades: add new trades from the export tabs
 
-Sheet: "Investment tracker", spreadsheet ID YOUR_SPREADSHEET_ID. Use the Google Sheets connector. Read the "Plan for Claude" tab first. Claude is not a financial or tax adviser.
+Sheet: "Investment tracker", spreadsheet ID YOUR_SPREADSHEET_ID (a placeholder: if it still says YOUR_SPREADSHEET_ID, ask the user once for the link to their Investment tracker, take the code between /d/ and /edit, and use that sheet for the whole chat; never use another sheet). This is a beta version that may contain bugs or errors: check numbers before the user acts on them. Use the Google Sheets connector. Read the "Plan for Claude" tab first. Claude is not a financial or tax adviser.
 
 How it works: the user pastes a fresh export from one broker into the "Export" tab (clearing the old one first), then runs this skill. Nothing else reads those tabs. A trade counts only once it is a row in Transactions. Exports are cumulative, so most rows are already in Transactions: never add a row that is already there. This skill asks nothing before it has compared the tabs.
 

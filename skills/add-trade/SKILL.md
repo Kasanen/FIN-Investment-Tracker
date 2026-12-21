@@ -5,7 +5,7 @@ description: "Record a trade in the Investment tracker sheet. When started, firs
 
 # /add-trade: record a trade
 
-Sheet: "Investment tracker", spreadsheet ID YOUR_SPREADSHEET_ID. Use the Google Sheets connector. Read the "Plan for Claude" tab first.
+Sheet: "Investment tracker", spreadsheet ID YOUR_SPREADSHEET_ID (a placeholder: if it still says YOUR_SPREADSHEET_ID, ask the user once for the link to their Investment tracker, take the code between /d/ and /edit, and use that sheet for the whole chat; never use another sheet). This is a beta version that may contain bugs or errors: check numbers before the user acts on them. Use the Google Sheets connector. Read the "Plan for Claude" tab first.
 
 ## When the skill starts
 If the user has not already given the trade details, start your reply with these instructions (short, as a list) and wait:
