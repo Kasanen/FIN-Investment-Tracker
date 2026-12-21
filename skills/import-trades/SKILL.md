@@ -1,0 +1,43 @@
+---
+name: "import-trades"
+description: "Compare the Export tab in the Investment tracker with Transactions and add the new trades. Use for /import-trades."
+---
+
+# /import-trades: add new trades from the export tabs
+
+Sheet: "Investment tracker", spreadsheet ID YOUR_SPREADSHEET_ID. Use the Google Sheets connector. Read the "Plan for Claude" tab first. Claude is not a financial or tax adviser.
+
+How it works: the user pastes a fresh export from one broker into the "Export" tab (clearing the old one first), then runs this skill. Nothing else reads those tabs. A trade counts only once it is a row in Transactions. Exports are cumulative, so most rows are already in Transactions: never add a row that is already there. This skill asks nothing before it has compared the tabs.
+
+## 1. Read
+Read Transactions!A1:H1000 and the used range of the Export tab. If the user also attached a CSV, treat it as the export. If the tab is empty and nothing is attached, tell the user in two lines to paste one broker's export into the Export tab starting at A1, and stop.
+
+## 2. Recognise the broker and columns
+Work out the broker from the header row and show the user your column mapping (date, security, ISIN, type, quantity, price, fees, currency, account) before writing anything. Known layouts:
+- Trading 212: Action, Time (UTC), ISIN, Ticker, Name, No. of shares, Price / share, Gross Total, Currency conversion fee, with ID in column G. Numbers may use decimal commas. 
+- Revolut: Date, Ticker, Type, Quantity, Price per share, Total Amount, Currency, FX Rate. Types like BUY - MARKET, SELL - MARKET, DIVIDEND.
+- Nordnet: Finnish or English headers, decimal commas.
+- Any other broker: map the columns by the header and ask if unsure.
+Keep only buys, sells and dividends. Ignore deposits, top-ups, withdrawals, interest and currency exchanges. If a tab holds IBANs or account numbers, tell the user to remove those columns; never copy them into Transactions.
+
+## 3. Convert to Transactions rows
+Columns: Date (yyyy-mm-dd), Account, Type (Buy, Sell or Dividend), Ticker or ISIN, Name, Quantity, Price (EUR), Fees (EUR).
+- Account: use the labels already in Transactions (Trading 212, Revolut, and the Nordnet account labels). For a Nordnet account that is not there yet, ask the user which label to use.
+- Ticker or ISIN: the ISIN. Trading 212 gives it. Revolut gives only a ticker: find the ISIN from existing Transactions or Prices rows with the same ticker or name (for example VUAA is IE00BFMXXD54, TSLA is US88160R1014). If you cannot match a ticker, list it and ask.
+- Name: reuse the name already used for that ISIN in Transactions.
+- Price (EUR) per share is a euro price. Trading 212: the euro amount of the trade (Gross Total, minus the conversion fee for a buy) divided by the shares, with the conversion fee in Fees. Revolut: a USD price divided by the FX Rate column (a EUR price stays as is), Fees 0.00 like the existing Revolut rows. Check that quantity times price plus or minus the fee equals the euro amount in the export, within a cent.
+- Dividend: Revolut gives no share count, so use Quantity 1 and Price as the euro amount, like the existing Revolut dividend rows. Trading 212 and Nordnet: shares in Quantity and the dividend per share in Price.
+
+## 4. Skip what is already there
+A row from an export is already imported if Transactions has a row with the same date, account, type, ISIN, quantity (4 decimals) and price (2 decimals). If an export has two identical rows on one day, count them against the same number of identical rows in the sheet (two real trades can look the same). For Trading 212 the ID in column G also identifies a row.
+
+## 5. Show and confirm
+Show in the chat, per broker: how many export rows were read, how many are already in Transactions, and a table of the new rows (Date, Account, Type, Ticker or ISIN, Name, Quantity, Price EUR, Fees EUR). List any rows you could not convert. If nothing is new, say "Transactions is up to date" and stop. Otherwise ask one confirmation question: "Add these N rows to Transactions?" and wait.
+
+## 6. Write and check
+1. Append the confirmed rows at the bottom of Transactions in columns A to H only. Never write column I (one spill formula from I2). Make sure dates become real dates and read back to check.
+2. New ISIN: add a row on Prices (A, B price, C date, E source: GOOGLEFINANCE <ticker> with a formula in B, or a URL for a fund) and a row on Genres (genre in column C; ask the user if unsure). Locale is fi_FI: ; between formula arguments, no decimal points inside formulas.
+3. Read back Dashboard A1:G20: Unmapped = 0 and Holdings without a price = 0. Check the shares of the changed holdings in Holdings, and Realised for sales.
+4. Do not change the Export tab.
+
+Report: rows added per broker, rows skipped, new holdings, check results. Then suggest /start-invest to refresh prices and signals.
