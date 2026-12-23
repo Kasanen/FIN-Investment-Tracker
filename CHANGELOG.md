@@ -2,6 +2,26 @@
 
 All notable changes to this project are listed here. The project follows [semantic versioning](https://semver.org/): while the version starts with 0, anything can change between versions.
 
+## 0.2.0-beta (2026-12-23)
+
+All commands now start with `/invest`. The old names no longer exist, so delete the 0.1.0-beta skills before you add the new ones.
+
+| 0.1.0-beta | 0.2.0-beta |
+|---|---|
+| `/get-started` | `/invest-get-started` |
+| `/start-invest` | `/invest-start` |
+| `/give-money` | `/invest-give-money` |
+| `/add-trade` | `/invest-add-trade` |
+| `/import-trades` | `/invest-import-trades` |
+| `/vero` | `/invest-vero` |
+| `/offset-loss` | part of `/invest-vero` |
+
+- New: `/invest-help` lists the commands and explains when to use each one.
+- Changed: `/invest-vero` includes the offset check. It suggests loss sales only when the year's sales are over 1,000 EUR with a net gain.
+- Changed: `/invest-add-trade` also adds the trade to the Export tab when the tab holds an export from the same broker.
+- Changed: `/invest-import-trades` treats different labels for one broker as the same account, and lists near matches as possible duplicates instead of adding them.
+- Template: Guide, Commands, Investment plan and Plan for Claude use the new names. Two rows on Plan for Claude that held the wrong text are fixed ("How to answer" and "Same-day sell and rebuy").
+
 ## 0.1.0-beta (2026-12-21)
 
 First public beta. Under construction: it may contain bugs or errors.
@@ -16,4 +36,4 @@ First public beta. Under construction: it may contain bugs or errors.
 
 1. Change `VERSION`, the version line in `README.md` and the Guide tab, and add an entry here.
 2. Re-export `Investment tracker template.xlsx` from the Google Sheet.
-3. Commit, then tag it: `git tag v0.1.0-beta` and push the tag.
+3. Commit, then tag it: `git tag v0.2.0-beta` and push the tag.

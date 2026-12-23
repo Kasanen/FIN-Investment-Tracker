@@ -1,6 +1,6 @@
 # Investment tracker template (Google Sheets and Claude skills)
 
-**Version 0.1.0-beta**
+**Version 0.2.0-beta**
 
 > **Beta: under construction.** This is an early version. It may contain bugs, errors or wrong numbers, and it changes between versions. Check every figure against your broker and your tax return before you act on it. See the Changelog for what changed.
 
@@ -19,7 +19,7 @@ This is a calculator and a set of prompts, not tax or investment advice. The buy
 ## What is in the repository
 
 - `Investment tracker template.xlsx`: the empty template with all tabs: Dashboard, Returns, Guide, Investment plan, Holdings, Holdings by broker, Lots, Transactions, Realised, Prices, Strategy rules, Commissions, Genres, Plan for Claude, Commands and an empty Export tab.
-- `skills/`: seven skills, one folder each with a `SKILL.md`: `get-started`, `start-invest`, `give-money`, `add-trade`, `import-trades`, `offset-loss`, `vero`.
+- `skills/`: seven skills, one folder each with a `SKILL.md`: `invest-get-started`, `invest-start`, `invest-give-money`, `invest-add-trade`, `invest-import-trades`, `invest-vero`, `invest-help`.
 - `VERSION` and `CHANGELOG.md`.
 - `LICENSE`.
 
@@ -28,21 +28,23 @@ This is a calculator and a set of prompts, not tax or investment advice. The buy
 1. Download `Investment tracker template.xlsx`. Upload it to Google Drive and open it with Google Sheets (right-click, Open with, Google Sheets). Keep the sheet locale as Finland. The Excel file is an export, so check that the Holdings, Realised and Returns tabs fill in once you add trades (see "Using the Excel file").
 2. Add the seven skills to your Claude account, if your organization's settings allow it. Without the skills, a Claude that has the Google Sheets connector can follow the plain-text steps on the Commands tab instead.
 3. Turn on the Google Sheets connector in your chat.
-4. Run `/get-started` in a Claude chat. The first time, it asks for the link to your sheet and uses it for that chat. It checks what is set up and walks you through the rest: genres, broker fees, your first trades or export, prices, strategy rules and your own decisions.
+4. Run `/invest-get-started` in a Claude chat. The first time, it asks for the link to your sheet and uses it for that chat. It checks what is set up and walks you through the rest: genres, broker fees, your first trades or export, prices, strategy rules and your own decisions.
 
 You do not need to edit the skill files. If you prefer to fix the spreadsheet ID in them, replace `YOUR_SPREADSHEET_ID` with the long code in your sheet's URL (between `/d/` and `/edit`).
 
 ## Commands
 
+All commands start with `/invest`, so they show up together when you type it. If you used 0.1.0-beta, delete the old skills first (see the Changelog for the new names).
+
 | Command | What it does |
 |---|---|
-| `/get-started` | Beginner guide: walks you through setup tasks one at a time (genres, fees, trades or exports, prices, strategy rules, decisions). |
-| `/start-invest` | Refreshes prices and shows what could be sold or bought. Asks nothing. |
-| `/give-money` | Asks how much to invest and shows which genres to buy. |
-| `/add-trade` | Records one trade you have made. |
-| `/import-trades` | Compares the Export tab with Transactions and adds the new trades. |
-| `/offset-loss` | After a sale with a gain, suggests a loss sale to offset it, with a tax-avoidance warning. |
-| `/vero` | Shows Finnish tax basics and checks this year's 1,000 EUR sales limit. |
+| `/invest-get-started` | Beginner guide: walks you through setup tasks one at a time (genres, fees, trades or exports, prices, strategy rules, decisions). |
+| `/invest-start` | Refreshes prices and shows what could be sold or bought. Asks nothing. |
+| `/invest-give-money` | Asks how much to invest and shows which genres to buy. |
+| `/invest-add-trade` | Records one trade you have made on Transactions, and in the Export tab when it holds that broker's export. |
+| `/invest-import-trades` | Compares the Export tab with Transactions and adds the new trades after you confirm. |
+| `/invest-vero` | Shows Finnish tax basics and checks this year's 1,000 EUR sales limit. If the year is over the limit with a net gain, it also suggests loss sales to offset it, with a tax-avoidance warning. |
+| `/invest-help` | Lists the commands and explains when to use each one. |
 
 ## Tax assumptions
 
@@ -55,7 +57,7 @@ The Finnish rules in the sheet and skills were checked against Vero's pages on 2
 
 ## Prices
 
-Prices come from `GOOGLEFINANCE` for listed instruments and from the price you or `/start-invest` enter for funds. Prices can be late or wrong, so recheck them against your broker before you act. `GOOGLEFINANCE` exists only in Google Sheets.
+Prices come from `GOOGLEFINANCE` for listed instruments and from the price you or `/invest-start` enter for funds. Prices can be late or wrong, so recheck them against your broker before you act. `GOOGLEFINANCE` exists only in Google Sheets.
 
 ## Using the Excel file
 
@@ -76,6 +78,7 @@ The `.xlsx` is exported from Google Sheets. It is the template, but Google Sheet
 
 - Deemed acquisition cost (20 % and 40 %) in Realised.
 - Stock splits, other corporate actions and dividends in Realised.
+- A dividend check: look up announced dividends, multiply them by the shares you held and flag any that are missing from Transactions.
 - Screenshots of the main tabs in this README.
 - A contribution guide.
 - Possibly: a monthly value log for a value-over-time curve, and an account dropdown on Transactions.
