@@ -1,13 +1,13 @@
 ---
-name: "start-invest"
-description: "Refresh prices in the Investment tracker sheet and show in chat what could be sold or bought (signals, prices, fees). Asks nothing. Use for /start-invest."
+name: "invest-start"
+description: "Refresh prices in the Investment tracker sheet and show in chat what could be sold or bought (signals, prices, fees). Asks nothing. Use for /invest-start."
 ---
 
-# /start-invest: update prices, show what could be sold or bought
+# /invest-start: update prices, show what could be sold or bought
 
 Sheet: "Investment tracker", spreadsheet ID YOUR_SPREADSHEET_ID (a placeholder: if it still says YOUR_SPREADSHEET_ID, ask the user once for the link to their Investment tracker, take the code between /d/ and /edit, and use that sheet for the whole chat; never use another sheet). This is a beta version that may contain bugs or errors: check numbers before the user acts on them. Use the Google Sheets connector and WebFetch. Work in this sheet only and never create a copy. Claude is not a financial or tax adviser: the user decides, tax points go to Vero.
 
-This skill asks the user nothing. Do not ask how much they want to invest, and do not ask whether they want to sell: the user wants to see the candidates first. Do not write to the Investment plan inputs (B4 to B8). Splitting money across genres is the job of /give-money, recording trades is the job of /add-trade, and offsetting a gain with a loss sale is the job of /offset-loss.
+This skill asks the user nothing. Do not ask how much they want to invest, and do not ask whether they want to sell: the user wants to see the candidates first. Do not write to the Investment plan inputs (B4 to B8). Splitting money across genres is the job of /invest-give-money, recording trades is the job of /invest-add-trade, and the tax check, including offsetting a gain with a loss sale, is the job of /invest-vero.
 
 Do every step in order. Never answer from memory or from numbers earlier in the chat: always read the sheet now.
 
@@ -36,9 +36,9 @@ Table 2, what could be bought (only holdings with a Buy signal, biggest suggeste
 | Position | Genre | Price (EUR) | Gain/loss % | Signal | Suggested amount (EUR) |
 Do not show holdings with a Hold signal and do not list them. If there is no Buy signal, say so in one line instead of the table. Selling a Nordnet fund costs nothing, an ETF at Nordnet costs 15 EUR per order.
 
-Yearly limit line (only if at least one Sell row has "Worth selling now?" = Yes): from Realised, add up the proceeds (column E) of sales dated this year, add the Sell amounts of the rows worth selling now, and show "Sales this year so far X + planned Y = Z EUR, limit 1,000 EUR". If Z is at or under 1,000, say the gains should stay tax-free and show the room left. If Z is over 1,000, say the gains become taxable and suggest running /offset-loss after the sale is recorded. Do not list loss candidates here.
+Yearly limit line (only if at least one Sell row has "Worth selling now?" = Yes): from Realised, add up the proceeds (column E) of sales dated this year, add the Sell amounts of the rows worth selling now, and show "Sales this year so far X + planned Y = Z EUR, limit 1,000 EUR". If Z is at or under 1,000, say the gains should stay tax-free and show the room left. If Z is over 1,000, say the gains become taxable and suggest running /invest-vero, which looks for an offset when the year is over the limit. Do not list loss candidates here.
 
 Under the tables, short lines:
 - A signal is only a signal: a sale is worth doing only if the fee is small and the genre is over target. The buy money follows the genre split, not the Buy signals.
 - Year-end: realised gains, losses and net result this year and days left before 31 Dec. Tax rules are from the sheet notes, check them with Vero.
-- Next: /give-money splits this month's money across genres, /add-trade records trades after the user has made them, and /offset-loss suggests a loss sale to offset a gain.
+- Next: /invest-give-money splits this month's money across genres, /invest-add-trade records trades after the user has made them, and /invest-vero checks the yearly limit and suggests an offset if the year goes over it.

@@ -1,9 +1,9 @@
 ---
-name: "import-trades"
-description: "Compare the Export tab in the Investment tracker with Transactions and add the new trades. Use for /import-trades."
+name: "invest-import-trades"
+description: "Compare the Export tab in the Investment tracker with Transactions and add the new trades. Use for /invest-import-trades."
 ---
 
-# /import-trades: add new trades from the export tabs
+# /invest-import-trades: add new trades from the export tabs
 
 Sheet: "Investment tracker", spreadsheet ID YOUR_SPREADSHEET_ID (a placeholder: if it still says YOUR_SPREADSHEET_ID, ask the user once for the link to their Investment tracker, take the code between /d/ and /edit, and use that sheet for the whole chat; never use another sheet). This is a beta version that may contain bugs or errors: check numbers before the user acts on them. Use the Google Sheets connector. Read the "Plan for Claude" tab first. Claude is not a financial or tax adviser.
 
@@ -30,6 +30,9 @@ Columns: Date (yyyy-mm-dd), Account, Type (Buy, Sell or Dividend), Ticker or ISI
 
 ## 4. Skip what is already there
 A row from an export is already imported if Transactions has a row with the same date, account, type, ISIN, quantity (4 decimals) and price (2 decimals). If an export has two identical rows on one day, count them against the same number of identical rows in the sheet (two real trades can look the same). For Trading 212 the ID in column G also identifies a row.
+- Account labels: if one broker has more than one label in Transactions (for example "Nordnet" and a longer Nordnet label), treat them as the same account when comparing.
+- Rows written by /invest-add-trade (marked "Added by /invest-add-trade", or a Revolut type that ends in MANUAL) are normally already in Transactions. Compare them like any other row.
+- Possible duplicate: if account, type, ISIN and quantity match but the date is up to 5 days apart or the price differs by up to 1 %, do not count the row as new. List it separately and ask.
 
 ## 5. Show and confirm
 Show in the chat, per broker: how many export rows were read, how many are already in Transactions, and a table of the new rows (Date, Account, Type, Ticker or ISIN, Name, Quantity, Price EUR, Fees EUR). List any rows you could not convert. If nothing is new, say "Transactions is up to date" and stop. Otherwise ask one confirmation question: "Add these N rows to Transactions?" and wait.
@@ -40,4 +43,4 @@ Show in the chat, per broker: how many export rows were read, how many are alrea
 3. Read back Dashboard A1:G20: Unmapped = 0 and Holdings without a price = 0. Check the shares of the changed holdings in Holdings, and Realised for sales.
 4. Do not change the Export tab.
 
-Report: rows added per broker, rows skipped, new holdings, check results. Then suggest /start-invest to refresh prices and signals.
+Report: rows added per broker, rows skipped, new holdings, check results. Then suggest /invest-start to refresh prices and signals.
