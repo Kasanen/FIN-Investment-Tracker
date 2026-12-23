@@ -1,6 +1,6 @@
 ---
 name: "invest-import-trades"
-description: "Compare the Export tab in the Investment tracker with Transactions and add the new trades. Use for /invest-import-trades."
+description: "Compare the Export tab in the Investment tracker with Transactions and add the new trades and account fees. Use for /invest-import-trades."
 ---
 
 # /invest-import-trades: add new trades from the export tabs
@@ -18,10 +18,11 @@ Work out the broker from the header row and show the user your column mapping (d
 - Revolut: Date, Ticker, Type, Quantity, Price per share, Total Amount, Currency, FX Rate. Types like BUY - MARKET, SELL - MARKET, DIVIDEND.
 - Nordnet: Finnish or English headers, decimal commas.
 - Any other broker: map the columns by the header and ask if unsure.
-Keep only buys, sells and dividends. Ignore deposits, top-ups, withdrawals, interest and currency exchanges. If a tab holds IBANs or account numbers, tell the user to remove those columns; never copy them into Transactions.
+Keep only buys, sells, dividends and account or service fees that are not part of a trade (at Nordnet the type contains PALVELUMAKSU). Ignore deposits, top-ups, withdrawals, interest and currency exchanges. If a tab holds IBANs or account numbers, tell the user to remove those columns; never copy them into Transactions.
 
 ## 3. Convert to Transactions rows
-Columns: Date (yyyy-mm-dd), Account, Type (Buy, Sell or Dividend), Ticker or ISIN, Name, Quantity, Price (EUR), Fees (EUR).
+Columns: Date (yyyy-mm-dd), Account, Type (Buy, Sell, Dividend or Fee), Ticker or ISIN, Name, Quantity, Price (EUR), Fees (EUR).
+- Fee: Date is the booking date (Kirjauspäivä at Nordnet), Ticker or ISIN stays empty, Name says what the fee is (for example "ETF monthly savings service fee" for ETF_KK SÄÄSTÖN PALVELUMAKSU), Quantity 1, Price 0 and the amount as a positive number in Fees. A fee needs no row on Prices or Genres.
 - Account: use the labels already in Transactions (Trading 212, Revolut, and the Nordnet account labels). For a Nordnet account that is not there yet, ask the user which label to use.
 - Ticker or ISIN: the ISIN. Trading 212 gives it. Revolut gives only a ticker: find the ISIN from existing Transactions or Prices rows with the same ticker or name (for example VUAA is IE00BFMXXD54, TSLA is US88160R1014). If you cannot match a ticker, list it and ask.
 - Name: reuse the name already used for that ISIN in Transactions.
@@ -32,6 +33,7 @@ Columns: Date (yyyy-mm-dd), Account, Type (Buy, Sell or Dividend), Ticker or ISI
 A row from an export is already imported if Transactions has a row with the same date, account, type, ISIN, quantity (4 decimals) and price (2 decimals). If an export has two identical rows on one day, count them against the same number of identical rows in the sheet (two real trades can look the same). For Trading 212 the ID in column G also identifies a row.
 - Account labels: if one broker has more than one label in Transactions (for example "Nordnet" and a longer Nordnet label), treat them as the same account when comparing.
 - Rows written by /invest-add-trade (marked "Added by /invest-add-trade", or a Revolut type that ends in MANUAL) are normally already in Transactions. Compare them like any other row.
+- Fees: a fee is already there if Transactions has a Fee row with the same date, account and amount. Count identical fees on one day, because two on the same day can both be real. The possible duplicate rule below does not apply to fees.
 - Possible duplicate: if account, type, ISIN and quantity match but the date is up to 5 days apart or the price differs by up to 1 %, do not count the row as new. List it separately and ask.
 
 ## 5. Show and confirm

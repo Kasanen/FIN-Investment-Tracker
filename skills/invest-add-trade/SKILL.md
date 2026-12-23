@@ -1,6 +1,6 @@
 ---
 name: "invest-add-trade"
-description: "Record a trade in the Investment tracker sheet. When started, first tell the user what details to send. Then add Transactions, Export tab, Prices and Genres rows and verify the Dashboard. Use for /invest-add-trade."
+description: "Record a trade, dividend or account fee in the Investment tracker sheet. When started, first tell the user what details to send. Then add Transactions, Export tab, Prices and Genres rows and verify the Dashboard. Use for /invest-add-trade."
 ---
 
 # /invest-add-trade: record a trade
@@ -13,6 +13,7 @@ If the user has not already given the trade details, start your reply with these
 - Send one line per trade with: date, account (Nordnet, Trading 212 or Revolut), type (Buy, Sell or Dividend), ticker or ISIN, name, quantity, price in EUR, fees in EUR.
 - For a trade in another currency, use the euro amount the bank booked.
 - For a dividend: quantity is the number of shares and price is the dividend per share.
+- For an account fee that is not part of a trade (for example Nordnet's monthly savings fee): only the date, account, what it is for and the amount.
 - You can paste several trades at once, or a screenshot or CSV row from the broker.
 - Example: 2026-12-20, Trading 212, Buy, IE00B6R52259, iShares MSCI ACWI, 1.5, 106.80, 0.24
 - If it is a new ticker, also tell me the genre (or say "suggest") and where its price comes from.
@@ -21,6 +22,7 @@ If some details are missing, ask for exactly those. Never guess.
 
 ## Steps
 1. Read the last rows of Transactions. Append each new row at the bottom in columns A to H only. Never write column I: it is one spill formula from I2. Make sure dates become real dates and read back to check.
+   For an account fee: type Fee, column D empty, the reason as the name, quantity 1, price 0 and the amount in Fees. Skip steps 2 and 3, then check that Returns shows it under account fees and that the Dashboard did not change.
 2. If the Export tab holds an export from the same broker, add the trade there too (see "Export tab row" below).
 3. If the ticker or ISIN is new: add a row on Prices (A ticker or ISIN, B price, C date, E source: GOOGLEFINANCE <ticker> with a formula in B, or a URL for a fund) and a row on Genres (genre in column C from the dropdown list; ask the user if unsure). Mind the fi_FI locale: ; between formula arguments, no decimal points inside formulas.
 4. Read back Dashboard A1:G20. Unmapped must be 0, Holdings without a price must be 0, and the holding's shares and cost must match the trade. For a sale, also check Realised.

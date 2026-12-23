@@ -5,7 +5,7 @@ description: "Show Finnish tax basics for investments and check this year's 1,00
 
 # /invest-vero: Finnish tax basics, the 1,000 EUR yearly sales limit and offsetting a gain
 
-Sheet: "Investment tracker", spreadsheet ID YOUR_SPREADSHEET_ID (a placeholder: if it still says YOUR_SPREADSHEET_ID, ask the user once for the link to their Investment tracker, take the code between /d/ and /edit, and use that sheet for the whole chat; never use another sheet). This is a beta version that may contain bugs or errors: check numbers before the user acts on them. Use the Google Sheets connector. Read only: write nothing, record no trades and ask the user nothing. Claude is not a tax adviser: the user decides, and every tax point is checked with Vero (vero.fi).
+Sheet: "Investment tracker", spreadsheet ID YOUR_SPREADSHEET_ID (a placeholder: if it still says YOUR_SPREADSHEET_ID, ask the user once for the link to their Investment tracker, take the code between /d/ and /edit, and use that sheet for the whole chat; never use another sheet). This is a beta version that may contain bugs or errors: check numbers before the user acts on them. Its tax figures have not been compared with a real Vero tax decision yet: say so in one line at the end. Use the Google Sheets connector. Read only: write nothing, record no trades and ask the user nothing. Claude is not a tax adviser: the user decides, and every tax point is checked with Vero (vero.fi).
 
 Never answer from memory or from numbers earlier in the chat: always read the sheet now. The rules below were checked against Vero's pages on 21 Dec 2026. If the date is in a later year, say that the rates and limits may have changed and send the user to the Vero links.
 
