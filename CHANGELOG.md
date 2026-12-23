@@ -2,6 +2,14 @@
 
 All notable changes to this project are listed here. The project follows [semantic versioning](https://semver.org/): while the version starts with 0, anything can change between versions.
 
+## 0.4.0-beta (2026-12-23)
+
+- New: account fees that are not part of a trade, such as Nordnet's fee for ETF monthly savings, can be added to Transactions with the type Fee. Returns counts them as a cost. Holdings and the tax figures ignore them.
+- New: `/invest-import-trades` picks up these fees from an export, and `/invest-add-trade` can record one.
+- Changed: the by-year table on Returns has room for 40 years instead of 15. Before, someone whose first trade was more than 15 years ago did not see the latest years.
+- Fixed: `/invest-start` reads the time on Nordnet's ETF pages ("klo 11.11") as a time, not a date.
+- Added a notice that the tax figures have not been compared with a real Vero tax decision yet. The first full release (1.0.0) is planned for 2027, after that comparison.
+
 ## 0.3.0-beta (2026-12-23)
 
 - New: Realised applies Vero's deemed acquisition cost (20 %, or 40 % after 10 years) for each purchase lot when it gives a smaller gain than the real cost. New columns: net result for tax per year (T), and per sale the amount saved (V), the gain or loss for tax (W) and which cost was used (X). The rates are inputs in AA2 to AA4.
@@ -42,4 +50,4 @@ First public beta. Under construction: it may contain bugs or errors.
 
 1. Change `VERSION`, the version line in `README.md` and the Guide tab, and add an entry here.
 2. Re-export `Investment tracker template.xlsx` from the Google Sheet.
-3. Commit, then tag it: `git tag v0.3.0-beta` and push the tag.
+3. Commit, then tag it: `git tag v0.4.0-beta` and push the tag.

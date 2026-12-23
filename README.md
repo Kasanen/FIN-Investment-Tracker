@@ -1,8 +1,10 @@
 # Investment tracker template (Google Sheets and Claude skills)
 
-**Version 0.3.0-beta**
+**Version 0.4.0-beta**
 
 > **Beta: under construction.** This is an early version. It may contain bugs, errors or wrong numbers, and it changes between versions. Check every figure against your broker and your tax return before you act on it. See the Changelog for what changed.
+>
+> **The tax figures are not verified yet.** They follow Vero's published rules, but they have not been compared with a real Vero tax decision. Do not use them for your tax return without checking them yourself. The first full release (1.0.0) is planned for 2027, after that comparison.
 
 A Google Sheets investment tracker for a Finnish investor, with seven Claude commands that read and update it. The sheet works from your own broker exports (Trading 212, Revolut, Nordnet). It tracks holdings, first-in first-out cost, realised gains and losses, returns over time, a split of monthly money across genres, and the yearly 1,000 EUR small-sales limit for Finnish capital gains tax.
 
@@ -41,8 +43,8 @@ All commands start with `/invest`, so they show up together when you type it. If
 | `/invest-get-started` | Beginner guide: walks you through setup tasks one at a time (genres, fees, trades or exports, prices, strategy rules, decisions). |
 | `/invest-start` | Refreshes prices and shows what could be sold or bought. Asks nothing. |
 | `/invest-give-money` | Asks how much to invest and shows which genres to buy. |
-| `/invest-add-trade` | Records one trade you have made on Transactions, and in the Export tab when it holds that broker's export. |
-| `/invest-import-trades` | Compares the Export tab with Transactions and adds the new trades after you confirm. |
+| `/invest-add-trade` | Records one trade, dividend or account fee on Transactions, and in the Export tab when it holds that broker's export. |
+| `/invest-import-trades` | Compares the Export tab with Transactions and adds the new trades and account fees after you confirm. |
 | `/invest-vero` | Shows Finnish tax basics and checks this year's 1,000 EUR sales limit. If the year is over the limit with a net gain, it also suggests loss sales to offset it, with a tax-avoidance warning. |
 | `/invest-help` | Lists the commands and explains when to use each one. |
 
@@ -76,6 +78,7 @@ The `.xlsx` is exported from Google Sheets. It is the template, but Google Sheet
 
 ## Planned for a future version
 
+- 1.0.0, planned for 2027: compare the tax figures with a real Vero tax decision, and fix anything that differs, before the beta label is removed.
 - Stock splits, other corporate actions and dividends in Realised.
 - A dividend check: look up announced dividends, multiply them by the shares you held and flag any that are missing from Transactions.
 - Screenshots of the main tabs in this README.
