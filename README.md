@@ -1,6 +1,6 @@
 # Investment tracker template (Google Sheets and Claude skills)
 
-**Version 0.2.0-beta**
+**Version 0.3.0-beta**
 
 > **Beta: under construction.** This is an early version. It may contain bugs, errors or wrong numbers, and it changes between versions. Check every figure against your broker and your tax return before you act on it. See the Changelog for what changed.
 
@@ -53,6 +53,7 @@ The Finnish rules in the sheet and skills were checked against Vero's pages on 2
 - Capital income is taxed at 30 % up to 30,000 EUR and 34 % above.
 - Gains are tax-free if everything sold in the year totals 1,000 EUR or less in sale prices. The sale price is the amount before fees: selling fees are deducted only when the gain is worked out. Realised columns Q to S show the figures.
 - Once the year's sales pass 1,000 EUR, the whole net gain is taxed, not only the part above the limit (the limit works like a cliff).
+- The deemed acquisition cost is 20 % of the sale price (owned under 10 years) or 40 % (10 years or more). It can be used instead of the real purchase price and all fees. Realised works it out for each purchase lot and uses it for the tax result (columns T to X) when it gives a smaller gain. The rates are inputs in AA2 to AA4. This rule was checked on 23 Dec 2026.
 - A loss is not deductible only when both the total purchase price and the total sale price of everything sold in the year are 1,000 EUR or less.
 
 ## Prices
@@ -70,13 +71,11 @@ The `.xlsx` is exported from Google Sheets. It is the template, but Google Sheet
 
 ## Known limits
 
-- The deemed acquisition cost (20 % or 40 %) is not applied in the Realised tab.
 - Stock splits and other corporate actions are ignored, and dividends are not part of the Realised tab.
 - There is no value history: the sheet keeps only today's price, so Returns shows return since your first trade but not a curve of past values.
 
 ## Planned for a future version
 
-- Deemed acquisition cost (20 % and 40 %) in Realised.
 - Stock splits, other corporate actions and dividends in Realised.
 - A dividend check: look up announced dividends, multiply them by the shares you held and flag any that are missing from Transactions.
 - Screenshots of the main tabs in this README.

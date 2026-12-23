@@ -2,6 +2,12 @@
 
 All notable changes to this project are listed here. The project follows [semantic versioning](https://semver.org/): while the version starts with 0, anything can change between versions.
 
+## 0.3.0-beta (2026-12-23)
+
+- New: Realised applies Vero's deemed acquisition cost (20 %, or 40 % after 10 years) for each purchase lot when it gives a smaller gain than the real cost. New columns: net result for tax per year (T), and per sale the amount saved (V), the gain or loss for tax (W) and which cost was used (X). The rates are inputs in AA2 to AA4.
+- The real gains and losses and their yearly totals (columns J and N to P) are unchanged, because the Returns tab reads them.
+- Changed: `/invest-vero` uses the net result for tax, and points out when the deemed cost was used or would help.
+
 ## 0.2.0-beta (2026-12-23)
 
 All commands now start with `/invest`. The old names no longer exist, so delete the 0.1.0-beta skills before you add the new ones.
@@ -36,4 +42,4 @@ First public beta. Under construction: it may contain bugs or errors.
 
 1. Change `VERSION`, the version line in `README.md` and the Guide tab, and add an entry here.
 2. Re-export `Investment tracker template.xlsx` from the Google Sheet.
-3. Commit, then tag it: `git tag v0.2.0-beta` and push the tag.
+3. Commit, then tag it: `git tag v0.3.0-beta` and push the tag.
